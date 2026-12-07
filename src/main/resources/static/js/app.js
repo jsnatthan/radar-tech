@@ -6,6 +6,7 @@ import { initAdmin } from './modules/admin.js';
 import { initProfileMedia } from './modules/profile-media.js';
 import { initAccessibility } from './modules/accessibility.js';
 import { initUnitTwo } from './modules/unit-two.js';
+import { initJobReview } from './modules/job-review.js';
 
 // Cada módulo verifica por conta própria se os elementos que precisa
 // existem na página atual. Nenhum módulo deve lançar erro quando o
@@ -18,3 +19,4 @@ initAdmin();
 initProfileMedia();
 initAccessibility();
 initUnitTwo();
+initJobReview();

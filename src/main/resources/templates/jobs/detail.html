@@ -32,19 +32,39 @@
                 <span th:text="${job.salaryRange}">Faixa salarial</span>
             </p>
 
-            <h2>Descrição</h2>
-            <p th:text="${job.description}">Descrição</p>
+            <section class="job-review-panel" aria-labelledby="job-description-title">
+                <h2 id="job-description-title">Sobre o trabalho</h2>
+                <p th:text="${job.description}">Descrição</p>
+            </section>
 
             <th:block th:if="${job.requirements != null && !job.requirements.isBlank()}">
-                <h2>Requisitos</h2>
-                <p th:text="${job.requirements}">Requisitos</p>
+                <section class="job-review-panel" aria-labelledby="job-requirements-title">
+                    <h2 id="job-requirements-title">Requisitos</h2>
+                    <p th:text="${job.requirements}">Requisitos</p>
+                </section>
             </th:block>
+
+            <section class="job-review-panel" aria-labelledby="job-check-title">
+                <h2 id="job-check-title">Prepare sua candidatura</h2>
+                <p>Leia os requisitos do anúncio e pense em exemplos do que você já fez.</p>
+                <details th:attr="data-job-check=${job.id}">
+                    <summary>Minha lista de revisão</summary>
+                    <fieldset class="job-review-checklist">
+                        <legend>Três passos antes de decidir</legend>
+                        <label><input type="checkbox" value="conditions"> Conferi o modelo de trabalho e a localização</label>
+                        <label><input type="checkbox" value="example"> Separei um exemplo que mostra uma habilidade pedida</label>
+                        <label><input type="checkbox" value="source"> Conferi a origem do anúncio</label>
+                    </fieldset>
+                    <p class="u-muted" role="status" data-review-count></p>
+                    <p class="u-muted">A lista é opcional e serve para sua revisão pessoal.</p>
+                </details>
+            </section>
 
             <div class="unit-two-actions u-mt-6">
                 <form th:action="@{/vagas/{id}/salvar(id=${job.id})}" method="post">
                     <button class="btn btn-primary" type="submit">Salvar vaga</button>
                 </form>
-                <a class="btn btn-outline" th:href="@{/vagas/{id}/fonte(id=${job.id})}">Conferir fonte</a>
+                <a class="btn btn-outline" th:href="@{/vagas/{id}/fonte(id=${job.id})}">Ver site da vaga</a>
                 <a class="btn btn-outline" th:href="@{/vagas/{id}/compartilhar(id=${job.id})}">Compartilhar vaga</a>
             </div>
         </article>

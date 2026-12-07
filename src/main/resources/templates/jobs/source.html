@@ -10,7 +10,10 @@
             <dd th:if="${job.createdAt != null}" th:text="${#temporals.format(job.createdAt, 'dd/MM/yyyy')}"></dd>
             <dt>Origem</dt><dd th:text="${sourceHost != null ? sourceHost : 'Anúncio no Radar Tech, sem fonte externa disponível'}"></dd>
         </dl>
-        <p th:if="${sourceUrl != null}">A fonte abre em outro site. Confira os requisitos e o domínio antes de enviar seus dados.</p>
+        <aside class="job-source-note" th:if="${sourceUrl != null}">
+            <strong>Você vai sair do Radar Tech</strong>
+            <p>Confira o domínio e os requisitos no site da vaga antes de enviar seus dados.</p>
+        </aside>
         <div class="form-field" th:if="${sharing}" data-share-job>
             <label for="share-job-link">Link desta vaga no Radar Tech</label>
             <input class="input" id="share-job-link" readonly th:value="@{/vagas/{id}(id=${job.id})}">

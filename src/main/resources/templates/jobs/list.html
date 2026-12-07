@@ -4,7 +4,7 @@
     <div class="page-header">
         <div>
             <span class="eyebrow">Radar Tech</span>
-            <h1>Vagas reais de TI</h1>
+            <h1>Vagas de tecnologia</h1>
             <p class="u-muted">Busque por cargo, empresa ou tecnologia. Remotas valem para todo o Brasil; híbridas e presenciais são focadas na Paraíba.</p>
         </div>
         <a class="btn btn-primary" th:href="@{/divulgar}">
@@ -34,7 +34,7 @@
         </select>
         <button class="btn btn-primary" type="submit">
             <svg class="icon" aria-hidden="true"><use href="/images/icons.svg#icon-filter"></use></svg>
-            <span>Filtrar</span>
+            <span>Buscar vagas</span>
         </button>
         <a class="btn btn-ghost" th:href="@{/vagas}">Limpar filtros</a>
     </form>
@@ -45,7 +45,11 @@
        th:text="${#lists.size(jobs)} + (${#lists.size(jobs)} == 1 ? ' vaga encontrada' : ' vagas encontradas')">0 vagas encontradas</p>
 
     <th:block th:if="${#lists.isEmpty(jobs)}">
-        <div th:replace="~{fragments/empty-state :: state('search', 'Nenhuma vaga encontrada com esses filtros.', 'Tente buscar por outra tecnologia, empresa ou modelo de trabalho.')}"></div>
+        <section class="card job-review-panel" aria-labelledby="search-next">
+            <h2 id="search-next">Experimente ampliar a busca</h2>
+            <p>Nenhuma vaga corresponde a essa combinação. Use um termo mais curto ou limpe os filtros para ver todas as vagas.</p>
+            <a class="btn btn-primary" th:href="@{/vagas}">Ver todas as vagas</a>
+        </section>
     </th:block>
 
     <div class="job-grid" th:unless="${#lists.isEmpty(jobs)}">

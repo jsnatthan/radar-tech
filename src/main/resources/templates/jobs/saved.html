@@ -4,6 +4,10 @@
     <h1>Vagas salvas</h1>
     <p class="u-muted">As vagas ficam disponíveis durante sua sessão neste navegador. A lista é privada.</p>
     <p class="alert alert-info" role="status" th:if="${savedMessage}" th:text="${savedMessage}"></p>
+    <aside class="job-review-panel" th:if="${!#lists.isEmpty(jobs)}">
+        <h2>Ao retomar uma vaga</h2>
+        <p>Compare as condições de trabalho, prepare um exemplo da sua experiência e confirme o site que publicou o anúncio.</p>
+    </aside>
     <form class="u-mb-4" th:if="${removedId}" th:action="@{/vagas/{id}/salvar(id=${removedId})}" method="post">
         <button class="btn btn-outline" type="submit">Desfazer remoção</button>
     </form>
